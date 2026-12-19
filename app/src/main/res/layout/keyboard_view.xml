@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/keyboardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="ltr"
+    android:background="#E8ECE9">
+
+    <!-- صورة أو تدرج الخلفية المخصصة من SharedPreferences -->
+    <ImageView
+        android:id="@+id/ivKeyboardBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/cd_keyboard_bg"
+        android:scaleType="centerCrop" />
+
+    <!-- طبقة تعتيم خفيفة لضمان وضوح الحروف -->
+    <View
+        android:id="@+id/viewBgScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#26000000"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp">
+
+        <!-- الشريط الإسلامي العلوي -->
+        <LinearLayout
+            android:id="@+id/islamicToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <Button
+                android:id="@+id/btnAyah"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/toolbar_btn_bg"
+                android:text="آية"
+                android:textColor="#0E6245"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnHadith"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/toolbar_btn_bg"
+                android:text="حديث"
+                android:textColor="#0E6245"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnFatwa"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/toolbar_btn_bg"
+                android:text="فتوى"
+                android:textColor="#0E6245"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnOpenSettings"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@drawable/toolbar_btn_bg"
+                android:contentDescription="@string/cd_settings"
+                android:src="@android:drawable/ic_menu_preferences"
+                android:tint="#0E6245" />
+        </LinearLayout>
+
+        <!-- لوحة البحث (تُعرض فوق المفاتيح وتُوجه ضغطات الكيبورد إلى حقل البحث) -->
+        <LinearLayout
+            android:id="@+id/searchPanel"
+            android:layout_width="match_parent"
+            android:layout_height="185dp"
+            android:layoutDirection="rtl"
+            android:orientation="vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingTop="4dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnBackToKeyboard"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/toolbar_btn_active"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="رجوع"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/etSearchQuery"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/search_input_bg"
+                    android:focusable="false"
+                    android:hint="اكتب كلمة البحث باستخدام المفاتيح..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:paddingHorizontal="10dp"
+                    android:singleLine="true"
+                    android:textColor="#141A18"
+                    android:textColorHint="#6B7872"
+                    android:textSize="13sp" />
+
+                <ImageButton
+                    android:id="@+id/btnClearQuery"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/toolbar_btn_bg"
+                    android:contentDescription="@string/cd_clear"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    android:tint="#525E59" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSearchStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="3dp"
+                android:textColor="#525E59"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvResults"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:scrollbars="vertical" />
+        </LinearLayout>
+
+        <!-- حاوية صفوف المفاتيح التي تُبنى ديناميكياً حسب اللغة والثيم (Samsung / iPhone) -->
+        <LinearLayout
+            android:id="@+id/keysContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="4dp"
+            android:paddingTop="6dp" />
+    </LinearLayout>
+</FrameLayout>

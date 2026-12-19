@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">كيبورد إسلامي</string>
+    <string name="ime_label">كيبورد إسلامي (Islamic Keyboard)</string>
+    <string name="subtype_ar">العربية</string>
+    <string name="subtype_en">English</string>
+    <string name="cd_keyboard_bg">خلفية لوحة المفاتيح</string>
+    <string name="cd_settings">إعدادات الكيبورد</string>
+    <string name="cd_clear">مسح نص البحث</string>
+</resources>

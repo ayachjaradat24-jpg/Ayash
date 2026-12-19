@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6F7F5"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="كيبورد إسلامي"
+            android:textColor="#0E6245"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="لوحة مفاتيح عربية وإنجليزية مع بحث فوري في القرآن والأحاديث والفتاوى"
+            android:textColor="#525E59"
+            android:textSize="14sp" />
+
+        <!-- خطوات التفعيل -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="1. تفعيل لوحة المفاتيح"
+            android:textColor="#141A18"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnEnableKeyboard"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#0E6245"
+            android:text="تفعيل الكيبورد من الإعدادات"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnSelectKeyboard"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#141A18"
+            android:text="اختيار كيبورد إسلامي كافتراضي"
+            android:textColor="#FFFFFF" />
+
+        <!-- اختيار التصميم -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="2. تصميم المفاتيح"
+            android:textColor="#141A18"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgKeyboardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbSamsung"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Samsung (مفاتيح مستديرة)"
+                android:textColor="#141A18" />
+
+            <RadioButton
+                android:id="@+id/rbIphone"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="iPhone (مفاتيح مسطحة)"
+                android:textColor="#141A18" />
+        </RadioGroup>
+
+        <!-- الخلفية المخصصة -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="3. الخلفية المخصصة"
+            android:textColor="#141A18"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPresetLight"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#E6EAE7"
+                android:text="رمادي هادئ"
+                android:textColor="#141A18"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnPresetEmerald"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#0D4A36"
+                android:text="تدرج زمردي"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnPresetNight"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:backgroundTint="#1B263B"
+                android:text="تدرج ليلي"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPickImage"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="اختيار صورة من المعرض كخلفية"
+            android:textColor="#0E6245" />
+
+        <EditText
+            android:id="@+id/etTestArea"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/search_input_bg"
+            android:gravity="top|start"
+            android:hint="جرّب الكتابة هنا بعد اختيار لوحة المفاتيح..."
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:textColor="#141A18" />
+
+    </LinearLayout>
+</ScrollView>
