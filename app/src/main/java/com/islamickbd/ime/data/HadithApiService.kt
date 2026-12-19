@@ -61,7 +61,7 @@ object HadithApiClient {
         val gradeRegex = Regex("""خلاصة حكم المحدث\s*:?\s*</span>\s*([^<]+)""")
 
         blockRegex.findAll(html).take(15).forEach { match ->
-            val cleanText = stripHtml(match.groupValues[1]).replace(Regex("^\d+\s*-\s*"), "")
+            val cleanText = stripHtml(match.groupValues[1]).replace(Regex("""^\d+\s*-\s*"""), "")
             val info = match.groupValues[2]
             val source = sourceRegex.find(info)?.groupValues?.get(1)?.let(::stripHtml) ?: "الدرر السنية"
             val grade = gradeRegex.find(info)?.groupValues?.get(1)?.let(::stripHtml) ?: "انظر المصدر"
@@ -76,6 +76,6 @@ object HadithApiClient {
         raw.replace(Regex("<[^>]*>"), " ")
             .replace("&nbsp;", " ")
             .replace("&quot;", "\"")
-            .replace("\s+".toRegex(), " ")
+            .replace(Regex("""\s+"""), " ")
             .trim()
 }
