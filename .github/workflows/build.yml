@@ -17,6 +17,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Generate placeholder launcher icons
+        run: |
+          B64="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "app/src/main/res/$d"
+            echo "$B64" | base64 -d > "app/src/main/res/$d/ic_launcher.png"
+            cp "app/src/main/res/$d/ic_launcher.png" "app/src/main/res/$d/ic_launcher_round.png"
+          done
+
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
