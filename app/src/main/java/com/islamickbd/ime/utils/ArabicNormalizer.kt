@@ -14,7 +14,7 @@ object ArabicNormalizer {
             .replace("ى", "ي")
             .replace("ؤ", "و")
             .replace("ئ", "ي")
-            .replace("\s+".toRegex(), " ")
+            .replace(Regex("""\s+"""), " ")
             .trim()
     }
 }
